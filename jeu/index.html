@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>Le village de l'auberge | Axel Brunon, version jeu</title>
+  <meta name="description" content="Promenez-vous dans le village, écoutez les habitants et entrez dans l'auberge pour découvrir comment Axel Brunon aide les entrepreneurs.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#F3D7AE">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2218%22 r=%2213%22 fill=%22%238DAA5B%22/%3E%3Ccircle cx=%2216%22 cy=%2222%22 r=%226%22 fill=%22%23E8A93B%22/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/jeu/assets/index-D5cw9-3H.js"></script>
+  <link rel="stylesheet" crossorigin href="/jeu/assets/index-Cz0dq3AL.css">
+</head>
+<body>
+  <canvas id="scene" aria-label="Village en 3D"></canvas>
+
+  <!-- Écran de chargement -->
+  <div id="loader" class="loader">
+    <div class="card loader__card">
+      <p class="loader__kicker" data-t="interface.surtitre">axelbrunon.fr · version jeu</p>
+      <h1 data-t="interface.titre">Le village de l'auberge</h1>
+      <p class="loader__text" id="loader-text" data-t="interface.chargement">Le village se prépare...</p>
+      <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div class="bar__fill" id="bar-fill"></div></div>
+      <div class="loader__actions">
+        <button id="btn-start" class="btn btn--miel" data-t="interface.commencer" hidden>Commencer la balade</button>
+        <button id="btn-express" class="btn btn--pierre" data-t="interface.visiteExpress" hidden>Visite express</button>
+      </div>
+      <a class="loader__back js-site" data-t="interface.retourSite" href="https://axelbrunon.fr/">Revenir au site</a>
+    </div>
+  </div>
+
+  <!-- Pas de WebGL -->
+  <div id="nowebgl" class="loader" hidden>
+    <div class="card loader__card">
+      <h1 data-t="interface.titre">Le village de l'auberge</h1>
+      <p class="loader__text" data-t="interface.noWebgl"></p>
+      <div class="loader__actions">
+        <a class="btn btn--miel js-site" data-t="interface.retourSite" href="https://axelbrunon.fr/">Revenir au site</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sorties toujours visibles -->
+  <nav class="topbar" aria-label="Sorties">
+    <button id="btn-sound" class="btn btn--icon" aria-pressed="false" aria-label="Son coupé" title="Son coupé">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="snd-off" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 9l5 6M21 9l-5 6"/><path class="snd-on" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+    </button>
+    <a id="btn-rdv" class="btn btn--miel" target="_blank" rel="noopener" data-t="interface.reserver" href="#">Réserver un appel</a>
+    <a id="btn-site" class="btn btn--pierre js-site" data-t="interface.retourSite" href="https://axelbrunon.fr/">Revenir au site</a>
+  </nav>
+
+  <!-- Expérience gagnée -->
+  <div id="xp" class="card xp" hidden>
+    <span class="xp__lvl" id="xp-lvl" aria-hidden="true">1</span>
+    <div class="xp__body">
+      <div class="xp__line"><span class="xp__name" id="xp-name"></span><span class="xp__pts" id="xp-pts"></span></div>
+      <div class="xp__bar" role="progressbar" aria-valuemin="0" id="xp-bar"><div class="xp__fill" id="xp-fill"></div></div>
+    </div>
+  </div>
+  <div id="xp-pops" class="xp-pops" aria-live="polite"></div>
+
+  <div id="help" class="card help" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="icons" aria-hidden="true"></div>
+  <div id="labels"></div>
+
+  <!-- Bulle de témoignage -->
+  <div id="bubble" class="bubble" role="dialog" aria-labelledby="bubble-name" hidden>
+    <button class="bubble__close" aria-label="Fermer">&times;</button>
+    <p class="bubble__role" id="bubble-role"></p>
+    <div class="bubble__stars" id="bubble-stars"></div>
+    <p class="bubble__gains-title" id="bubble-gains-title" hidden></p>
+    <ul class="bubble__gains" id="bubble-gains" hidden></ul>
+    <p class="bubble__text" id="bubble-text"></p>
+    <p class="bubble__who"><strong id="bubble-name"></strong><span id="bubble-company"></span></p>
+    <a class="bubble__link" id="bubble-link" target="_blank" rel="noopener" data-t="interface.voirAvis" href="#">Voir tous les avis sur Google</a>
+  </div>
+
+  <!-- Bulle du groupe qui papote -->
+  <button id="say" class="say" hidden aria-live="polite"></button>
+
+  <!-- Ardoise -->
+  <div id="ardoise" class="overlay" hidden>
+    <div class="ardoise" role="dialog" aria-labelledby="ardoise-titre">
+      <button class="ardoise__close" aria-label="Fermer">&times;</button>
+      <h2 id="ardoise-titre"></h2>
+      <ul id="ardoise-offres"></ul>
+      <p class="ardoise__prix" id="ardoise-prix"></p>
+      <button id="btn-entrer" class="btn btn--miel"></button>
+    </div>
+  </div>
+
+  <!-- Coffre aux ressources -->
+  <div id="coffre" class="overlay" hidden>
+    <div class="coffre card" role="dialog" aria-labelledby="coffre-titre">
+      <div class="coffre__head">
+        <div>
+          <p class="panel__kicker" id="coffre-kicker"></p>
+          <h2 id="coffre-titre"></h2>
+        </div>
+        <button id="coffre-fermer" class="btn btn--pierre"></button>
+      </div>
+      <p class="coffre__intro" id="coffre-intro"></p>
+      <ul class="coffre__list" id="coffre-list"></ul>
+      <div class="coffre__reader" id="coffre-reader" hidden>
+        <div class="coffre__reader-bar">
+          <button id="coffre-retour" class="btn btn--pierre"></button>
+          <span class="coffre__reader-title" id="coffre-reader-title"></span>
+          <a id="coffre-reader-dl" class="btn btn--miel" download target="_blank" rel="noopener"></a>
+        </div>
+        <iframe id="coffre-frame" title=""></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialogue de la serveuse -->
+  <div id="dialog" class="dialog card" role="dialog" aria-labelledby="dialog-name" hidden>
+    <p class="dialog__name" id="dialog-name"></p>
+    <p class="dialog__text" id="dialog-text"></p>
+    <div class="dialog__answers" id="dialog-answers"></div>
+    <button class="dialog__skip" id="dialog-skip"></button>
+  </div>
+
+  <!-- Panneau d'une table -->
+  <div id="panel" class="overlay" hidden>
+    <div class="panel card" role="dialog" aria-labelledby="panel-title">
+      <div class="panel__head">
+        <div>
+          <p class="panel__kicker" id="panel-kicker"></p>
+          <h2 id="panel-title"></h2>
+        </div>
+        <button id="btn-stand" class="btn btn--pierre"></button>
+      </div>
+      <div class="panel__body" id="panel-body"></div>
+    </div>
+  </div>
+
+  <div id="fade" class="fade"></div>
+
+  <!-- Mobile -->
+  <button id="btn-talk" class="btn btn--miel talk" hidden>Parler</button>
+  <div id="joystick" class="joystick" hidden><div class="joystick__knob"></div></div>
+
+</body>
+</html>

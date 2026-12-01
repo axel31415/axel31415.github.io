@@ -1,0 +1,349 @@
+{
+  "meta": {
+    "version": "maquette-2",
+    "note": "Tous les textes du jeu sont ici. Les valeurs entre crochets [À REMPLIR] sont à compléter."
+  },
+  "liens": {
+    "site": "https://axelbrunon.fr/",
+    "rdv": "https://calendar.app.google/XDpeHXV7bzomEqcf6",
+    "avisGoogle": "[À REMPLIR : URL de la fiche Google]"
+  },
+  "interface": {
+    "titre": "Le village de l'auberge",
+    "surtitre": "axelbrunon.fr · version jeu",
+    "chargement": "Le village se prépare...",
+    "pret": "Le village est prêt.",
+    "commencer": "Commencer la balade",
+    "visiteExpress": "Visite express",
+    "reserver": "Réserver un appel",
+    "retourSite": "Revenir au site",
+    "parler": "Parler",
+    "lire": "Lire",
+    "ecouter": "Écouter",
+    "entrer": "Entrer",
+    "sortir": "Sortir",
+    "sAsseoir": "S'asseoir",
+    "seLever": "Se lever",
+    "voirAvis": "Voir tous les avis sur Google",
+    "fermer": "Fermer",
+    "ouvrirOnglet": "Ouvrir dans un nouvel onglet",
+    "sonCoupe": "Son coupé",
+    "sonActif": "Son activé",
+    "noWebgl": "Votre navigateur ne peut pas afficher le village en 3D. Le site classique contient les mêmes informations.",
+    "entrerAuberge": "Auberge",
+    "sortirAuberge": "Sortir de l'auberge",
+    "lireCarte": "Carte",
+    "resultats": "Ce qu'Axel a apporté",
+    "ouvrirCoffre": "Coffre",
+    "ouvrir": "Ouvrir"
+  },
+  "accueil": {
+    "message": "Bienvenue au village. Promenez-vous, les habitants ont des choses à vous dire.",
+    "messageAuberge": "Bienvenue à l'auberge."
+  },
+  "aide": {
+    "titre": "Comment jouer",
+    "masquer": "Masquer",
+    "afficher": "Afficher",
+    "note": "Les touches W A S D marchent aussi.",
+    "ordi": [
+      {
+        "touches": [
+          "Z",
+          "Q",
+          "S",
+          "D"
+        ],
+        "texte": "ou",
+        "touches2": [
+          "↑",
+          "←",
+          "↓",
+          "→"
+        ],
+        "action": "Se déplacer"
+      },
+      {
+        "texte": "Clic maintenu + glisser",
+        "action": "Tourner la vue"
+      },
+      {
+        "touches": [
+          "E"
+        ],
+        "texte": "ou clic sur l’étiquette",
+        "action": "Interagir / action"
+      },
+      {
+        "touches": [
+          "Échap"
+        ],
+        "action": "Fermer une fenêtre"
+      }
+    ],
+    "mobile": [
+      {
+        "texte": "Joystick à gauche",
+        "action": "Se déplacer"
+      },
+      {
+        "texte": "Glisser à droite",
+        "action": "Tourner la vue"
+      },
+      {
+        "texte": "Toucher un habitant",
+        "action": "Aller le voir"
+      },
+      {
+        "texte": "Bouton « Parler »",
+        "action": "Parler, lire, entrer"
+      }
+    ]
+  },
+  "habitants": [
+    {
+      "id": "menuisier",
+      "prenom": "Nicolas",
+      "entreprise": "CEO d'une agence web",
+      "resultats": [
+        "Productivité",
+        "Visibilité sur les projets",
+        "Efficacité globale"
+      ],
+      "avis": "Axel a été un véritable atout pour Codaza. Il m'a accompagné dans la mise en place d'une **stratégie claire et efficiente** pour l'entreprise, en allant bien au-delà du simple conseil. Il s'est impliqué concrètement dans le **déploiement du plan d'actions**, avec un vrai souci du détail et une excellente compréhension des enjeux internes. Grâce à lui, nous avons **gagné en productivité, en visibilité sur nos projets, et en efficacité globale**. Il agit comme un **bras droit**, en immersion totale dans l'entreprise, avec une approche à la fois humaine, structurée et impactante."
+    },
+    {
+      "id": "jardinier",
+      "prenom": "Killian",
+      "entreprise": "Directeur des opérations, loisirs et divertissement",
+      "resultats": [
+        "Organisation",
+        "Efficacité",
+        "Vision stratégique",
+        "Autonomie"
+      ],
+      "avis": "Axel est un excellent mentor. J'ai pu travailler sous sa direction pendant deux ans et il a été un élément clé dans mon développement professionnel. Grâce à ses conseils, j'ai **gagné en organisation et en efficacité**, et **développé ma vision stratégique** grâce à une communication fluide et régulière. Il a **instauré de nouvelles procédures** pour optimiser nos tâches et notre planification. Il accompagne ses collaborateurs avec transparence, tout en **faisant progresser leur autonomie**."
+    }
+  ],
+  "groupe": {
+    "dureeSecondes": 3,
+    "lignes": [
+      {
+        "qui": "A",
+        "texte": "Vous connaissez Axel ? C'est le bras droit des entrepreneurs du coin."
+      },
+      {
+        "qui": "B",
+        "texte": "Il aide à clarifier qui fait quoi dans l'équipe."
+      },
+      {
+        "qui": "C",
+        "texte": "Et il installe un pilotage simple, pour décider avec des chiffres."
+      },
+      {
+        "qui": "A",
+        "texte": "Il travaille sur trois axes : Stratégie, Humain, Systèmes & IA."
+      },
+      {
+        "qui": "B",
+        "texte": "Le but : plus de résultats, moins de dépendance envers le dirigeant."
+      },
+      {
+        "qui": "C",
+        "texte": "Pour que le dirigeant travaille sur son entreprise, et plus seulement dedans."
+      },
+      {
+        "qui": "A",
+        "texte": "Il passe souvent à l'auberge, juste là."
+      }
+    ]
+  },
+  "ardoise": {
+    "titre": "À la carte",
+    "offres": [
+      {
+        "nom": "Outil sur mesure",
+        "texte": "Automatiser une tâche récurrente ou créer un outil personnalisé, pour gagner des heures chaque semaine."
+      },
+      {
+        "nom": "Consulting opérationnel",
+        "texte": "Régler un problème de fond : recrutement, management, performance, vente, systèmes et process."
+      },
+      {
+        "nom": "COO externalisé",
+        "texte": "Accompagner le développement de l'entreprise, avec moins de dépendance envers le dirigeant."
+      }
+    ],
+    "prix": "Selon la carte, demandez en salle.",
+    "bouton": "Entrer dans l'auberge"
+  },
+  "serveuse": {
+    "nom": "La serveuse",
+    "passer": "Passer",
+    "questions": [
+      {
+        "id": "entreprise",
+        "texte": "Bienvenue à l'auberge ! Installez-vous, je m'occupe de vous. Vous dirigez quel genre d'entreprise ?",
+        "reponses": [
+          {
+            "id": "solo",
+            "texte": "Je suis seul ou freelance"
+          },
+          {
+            "id": "petite_equipe",
+            "texte": "Une petite équipe"
+          },
+          {
+            "id": "pme",
+            "texte": "Une PME"
+          },
+          {
+            "id": "curieux",
+            "texte": "Je suis juste curieux",
+            "table": "offres"
+          }
+        ]
+      },
+      {
+        "id": "besoin",
+        "texte": "Et qu'est-ce qui vous amène aujourd'hui ?",
+        "reponses": [
+          {
+            "id": "depend_de_moi",
+            "texte": "Mon entreprise dépend trop de moi",
+            "table": "diagnostic"
+          },
+          {
+            "id": "passer_un_cap",
+            "texte": "Je veux passer un cap",
+            "table": "diagnostic"
+          },
+          {
+            "id": "gagner_du_temps",
+            "texte": "Je veux gagner du temps",
+            "table": "offres"
+          },
+          {
+            "id": "je_regarde",
+            "texte": "Je regarde",
+            "table": "offres"
+          }
+        ]
+      }
+    ],
+    "final": "Très bien. J'ai trois tables pour vous. Laquelle vous tente ?",
+    "conseil": "conseillée"
+  },
+  "tables": [
+    {
+      "id": "diagnostic",
+      "pancarte": "Faire le point",
+      "titre": "Le diagnostic en 17 questions",
+      "texte": "Faites le point sur votre entreprise en 17 questions.",
+      "url": "https://tally.so/r/kdprko",
+      "integrer": true,
+      "urlIntegration": "https://tally.so/embed/kdprko?alignLeft=1&hideTitle=1&transparentBackground=1"
+    },
+    {
+      "id": "offres",
+      "pancarte": "La carte",
+      "titre": "La carte des offres",
+      "texte": "",
+      "url": "https://axelbrunon.fr/coo-externalise/",
+      "integrer": false
+    },
+    {
+      "id": "rdv",
+      "pancarte": "Réserver un appel",
+      "titre": "Réserver un appel",
+      "texte": "Choisissez un créneau dans l'agenda.",
+      "url": "https://calendar.app.google/XDpeHXV7bzomEqcf6",
+      "integrer": true,
+      "urlIntegration": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3MiZd9AKNgxgn_zH7yGR4xeAr9dZeuyuOsfNjdAArelNfpFU2BzA_2Hp2tRGEUHmxs2cAGG13k?gv=true"
+    }
+  ],
+  "coffre": {
+    "surtitre": "Ressources gratuites",
+    "titre": "Le coffre du village",
+    "intro": "Des ressources offertes par Axel, à lire ici ou à télécharger.",
+    "lire": "Lire",
+    "telecharger": "Télécharger",
+    "bientot": "Bientôt disponible",
+    "retour": "Revenir au coffre",
+    "fermer": "Refermer le coffre",
+    "ressources": [
+      {
+        "id": "ressource-1",
+        "type": "Checklist",
+        "titre": "Croissance et trésorerie tendue",
+        "texte": "31 points à cocher pour financer votre croissance sans mettre votre entreprise en danger.",
+        "url": "https://axelbrunon.fr/r/checklist-tresorerie-c7f2.pdf",
+        "lire": true,
+        "telecharger": true
+      }
+    ],
+    "_note": "Les types (PDF, modèle, checklist, vidéo) sont des exemples : remplacez-les par vos vraies ressources."
+  },
+  "xp": {
+    "unite": "XP",
+    "niveau": "Niveau",
+    "toutExplore": "Bravo, vous avez tout exploré !",
+    "nouveauNiveau": "Nouveau niveau :",
+    "niveaux": [
+      {
+        "xp": 0,
+        "nom": "Visiteur"
+      },
+      {
+        "xp": 40,
+        "nom": "Promeneur"
+      },
+      {
+        "xp": 90,
+        "nom": "Habitué"
+      },
+      {
+        "xp": 140,
+        "nom": "Ami de l'auberge"
+      }
+    ],
+    "actions": {
+      "temoignage": {
+        "points": 15,
+        "texte": "Témoignage écouté"
+      },
+      "groupe": {
+        "points": 15,
+        "texte": "Conversation écoutée"
+      },
+      "ardoise": {
+        "points": 10,
+        "texte": "Carte lue"
+      },
+      "auberge": {
+        "points": 15,
+        "texte": "Entrée dans l'auberge"
+      },
+      "serveuse": {
+        "points": 10,
+        "texte": "Discussion avec la serveuse"
+      },
+      "table": {
+        "points": 20,
+        "texte": "Table découverte"
+      },
+      "coffre": {
+        "points": 20,
+        "texte": "Coffre ouvert"
+      },
+      "ressource": {
+        "points": 10,
+        "texte": "Ressource consultée"
+      },
+      "rdv": {
+        "points": 15,
+        "texte": "Agenda ouvert"
+      }
+    }
+  }
+}
