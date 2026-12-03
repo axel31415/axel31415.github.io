@@ -35,7 +35,8 @@
     "lireCarte": "Carte",
     "resultats": "Ce qu'Axel a apporté",
     "ouvrirCoffre": "Coffre",
-    "ouvrir": "Ouvrir"
+    "ouvrir": "Ouvrir",
+    "suite": "Suite"
   },
   "accueil": {
     "message": "Bienvenue au village. Promenez-vous, les habitants ont des choses à vous dire.",
@@ -130,27 +131,31 @@
     "lignes": [
       {
         "qui": "A",
-        "texte": "Vous connaissez Axel ? C'est le bras droit des entrepreneurs du coin."
-      },
-      {
-        "qui": "B",
-        "texte": "Il aide à clarifier qui fait quoi dans l'équipe."
-      },
-      {
-        "qui": "C",
-        "texte": "Et il installe un pilotage simple, pour décider avec des chiffres."
+        "texte": "Vous connaissez Axel ?"
       },
       {
         "qui": "A",
-        "texte": "Il travaille sur trois axes : Stratégie, Humain, Systèmes & IA."
+        "texte": "Il accompagne les dirigeants à développer leur entreprise."
       },
       {
         "qui": "B",
-        "texte": "Le but : plus de résultats, moins de dépendance envers le dirigeant."
+        "texte": "Oui, il met en place une organisation structurée. Un bon gars, toujours de bon conseil !"
       },
       {
         "qui": "C",
-        "texte": "Pour que le dirigeant travaille sur son entreprise, et plus seulement dedans."
+        "texte": "Du conseil, mais surtout de l'accompagnement."
+      },
+      {
+        "qui": "B",
+        "texte": "Il ne vous lâche pas, ça c'est sûr !"
+      },
+      {
+        "qui": "A",
+        "texte": "Allez donc en discuter avec les autres. Ils ont travaillé avec lui."
+      },
+      {
+        "qui": "C",
+        "texte": "Ils vous diront qu'avec lui, c'est plus de résultats, et une organisation moins dépendante de son dirigeant."
       },
       {
         "qui": "A",
@@ -163,15 +168,33 @@
     "offres": [
       {
         "nom": "Outil sur mesure",
-        "texte": "Automatiser une tâche récurrente ou créer un outil personnalisé, pour gagner des heures chaque semaine."
+        "pour": "Un besoin précis",
+        "texte": "Axel automatise une tâche récurrente que vous maîtrisez déjà.",
+        "points": [
+          "Un outil adapté à votre usage",
+          "Objectif : vous faire gagner des heures"
+        ],
+        "recu": "Un outil prêt à l'emploi"
       },
       {
-        "nom": "Consulting opérationnel",
-        "texte": "Régler un problème de fond : recrutement, management, performance, vente, systèmes et process."
+        "nom": "Mission opérationnelle",
+        "pour": "Un problème de fond",
+        "texte": "Un problème = une mission.",
+        "points": [
+          "Recrutement, management, performance",
+          "Vente, systèmes et process"
+        ],
+        "recu": "Un diagnostic, un plan d'action et sa mise en œuvre"
       },
       {
         "nom": "COO externalisé",
-        "texte": "Accompagner le développement de l'entreprise, avec moins de dépendance envers le dirigeant."
+        "pour": "Dans la durée",
+        "texte": "Axel accompagne le développement de votre entreprise.",
+        "points": [
+          "Pilotage et suivi stratégique",
+          "Moins de dépendance envers le dirigeant"
+        ],
+        "recu": "Un suivi trimestriel et un regard extérieur sur vos décisions"
       }
     ],
     "prix": "Selon la carte, demandez en salle.",
@@ -248,9 +271,41 @@
       "id": "offres",
       "pancarte": "La carte",
       "titre": "La carte des offres",
-      "texte": "",
+      "texte": "Trois axes : Stratégie, Humain, Systèmes & IA.",
       "url": "https://axelbrunon.fr/coo-externalise/",
-      "integrer": false
+      "integrer": false,
+      "recuTitre": "Vous recevez",
+      "lienTexte": "En savoir plus sur le COO externalisé",
+      "methode": {
+        "titre": "Une mission, étape par étape",
+        "etapes": [
+          {
+            "nom": "Premier contact",
+            "quand": "30 min",
+            "texte": "Vous racontez votre situation, sans engagement."
+          },
+          {
+            "nom": "Diagnostic",
+            "quand": "Jour 1",
+            "texte": "Analyse de l'entreprise sur six dimensions : vision, humain, données, problèmes, process, suivi."
+          },
+          {
+            "nom": "Plan d'action",
+            "quand": "Jour 3",
+            "texte": "Vous fixez ensemble les priorités."
+          },
+          {
+            "nom": "Mise en œuvre",
+            "quand": "2 semaines",
+            "texte": "Les solutions sont installées avec l'équipe : rôles, indicateurs, process."
+          },
+          {
+            "nom": "Bilan",
+            "quand": "Jour 18",
+            "texte": "Vous faites le point ensemble."
+          }
+        ]
+      }
     },
     {
       "id": "rdv",
