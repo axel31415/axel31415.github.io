@@ -6,7 +6,9 @@
   "liens": {
     "site": "https://axelbrunon.fr/",
     "rdv": "https://calendar.app.google/XDpeHXV7bzomEqcf6",
-    "avisGoogle": "[À REMPLIR : URL de la fiche Google]"
+    "avisGoogle": "[À REMPLIR : URL de la fiche Google]",
+    "webhookCoffre": "https://hook.eu2.make.com/4uvaofmutd6xhwzkk7us2brekoypj3z3",
+    "confidentialite": "https://axelbrunon.fr/confidentialite.html"
   },
   "interface": {
     "titre": "Le village de l'auberge",
@@ -337,7 +339,18 @@
         "telecharger": true
       }
     ],
-    "_note": "Les types (PDF, modèle, checklist, vidéo) sont des exemples : remplacez-les par vos vraies ressources."
+    "_note": "Les types (PDF, modèle, checklist, vidéo) sont des exemples : remplacez-les par vos vraies ressources.",
+    "acces": {
+      "titre": "Le coffre est fermé à clé",
+      "texte": "Indiquez votre adresse mail pour l'ouvrir et accéder aux ressources gratuites.",
+      "champ": "Votre adresse mail",
+      "consentement": "J'accepte qu'Axel Brunon utilise mon adresse pour m'envoyer ces ressources et me recontacter. Désinscription possible à tout moment.",
+      "confidentialite": "Politique de confidentialité",
+      "bouton": "Ouvrir le coffre",
+      "annuler": "Plus tard",
+      "erreurEmail": "Cette adresse ne semble pas valide.",
+      "erreurConsentement": "Merci de cocher la case pour continuer."
+    }
   },
   "xp": {
     "unite": "XP",

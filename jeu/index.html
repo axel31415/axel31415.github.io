@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/jeu/assets/index-BxQZsLNw.js"></script>
-  <link rel="stylesheet" crossorigin href="/jeu/assets/index-By0Y1Zcd.css">
+  <script type="module" crossorigin src="/jeu/assets/index-Ck3bike_.js"></script>
+  <link rel="stylesheet" crossorigin href="/jeu/assets/index-ixv2GhQo.css">
 </head>
 <body>
   <canvas id="scene" aria-label="Village en 3D"></canvas>
@@ -119,6 +119,26 @@
         <iframe id="coffre-frame" title=""></iframe>
       </div>
     </div>
+  </div>
+
+  <!-- Clé du coffre : adresse mail -->
+  <div id="cle" class="overlay" hidden>
+    <form class="cle card" id="cle-form" role="dialog" aria-labelledby="cle-titre" novalidate>
+      <h2 id="cle-titre"></h2>
+      <p class="cle__texte" id="cle-texte"></p>
+      <label class="cle__champ"><span id="cle-label"></span>
+        <input type="email" id="cle-email" name="email" autocomplete="email" inputmode="email" required>
+      </label>
+      <!-- Champ piège pour les robots : invisible pour les visiteurs -->
+      <input type="text" id="cle-site" name="site_web" tabindex="-1" autocomplete="off" class="cle__piege" aria-hidden="true">
+      <label class="cle__consent"><input type="checkbox" id="cle-consent"> <span id="cle-consent-texte"></span></label>
+      <p class="cle__erreur" id="cle-erreur" role="alert"></p>
+      <div class="cle__actions">
+        <button type="button" class="btn btn--pierre" id="cle-annuler"></button>
+        <button type="submit" class="btn btn--miel" id="cle-ok"></button>
+      </div>
+      <a class="cle__rgpd" id="cle-rgpd" target="_blank" rel="noopener"></a>
+    </form>
   </div>
 
   <!-- Dialogue de la serveuse -->
