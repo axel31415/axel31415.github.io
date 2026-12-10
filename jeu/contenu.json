@@ -328,27 +328,8 @@
   },
   "xp": {
     "unite": "XP",
-    "niveau": "Niveau",
     "toutExplore": "Bravo, vous avez tout exploré !",
-    "nouveauNiveau": "Nouveau niveau :",
-    "niveaux": [
-      {
-        "xp": 0,
-        "nom": "Visiteur"
-      },
-      {
-        "xp": 40,
-        "nom": "Promeneur"
-      },
-      {
-        "xp": 90,
-        "nom": "Habitué"
-      },
-      {
-        "xp": 140,
-        "nom": "Voyageur"
-      }
-    ],
+    "nom": "Voyageur",
     "actions": {
       "temoignage": {
         "points": 15,
