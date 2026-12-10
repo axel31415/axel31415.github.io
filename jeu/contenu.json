@@ -45,63 +45,12 @@
     "messageAuberge": "Bienvenue à l'auberge."
   },
   "aide": {
-    "titre": "Comment jouer",
-    "masquer": "Masquer",
-    "afficher": "Afficher",
-    "note": "Les touches W A S D marchent aussi.",
-    "ordi": [
-      {
-        "touches": [
-          "Z",
-          "Q",
-          "S",
-          "D"
-        ],
-        "texte": "ou",
-        "touches2": [
-          "↑",
-          "←",
-          "↓",
-          "→"
-        ],
-        "action": "Se déplacer"
-      },
-      {
-        "texte": "Clic maintenu + glisser",
-        "action": "Tourner la vue"
-      },
-      {
-        "touches": [
-          "E"
-        ],
-        "texte": "ou clic sur l’étiquette",
-        "action": "Interagir / action"
-      },
-      {
-        "touches": [
-          "Échap"
-        ],
-        "action": "Fermer une fenêtre"
-      }
-    ],
-    "mobile": [
-      {
-        "texte": "Joystick à gauche",
-        "action": "Se déplacer"
-      },
-      {
-        "texte": "Joystick à droite",
-        "action": "Tourner la vue"
-      },
-      {
-        "texte": "Toucher un habitant",
-        "action": "Aller le voir"
-      },
-      {
-        "texte": "Bouton « Parler »",
-        "action": "Parler, lire, entrer"
-      }
-    ]
+    "note": "Phrase affichée au démarrage sur ordinateur, effacée au premier pas. Rien sur mobile : les joysticks suffisent.",
+    "fleches": ["↑", "←", "↓", "→"],
+    "ou": "ou",
+    "touches": ["Z", "Q", "S", "D"],
+    "marcher": "pour marcher",
+    "regarder": "clic glissé pour regarder"
   },
   "habitants": [
     {
@@ -397,7 +346,7 @@
       },
       {
         "xp": 140,
-        "nom": "Ami de l'auberge"
+        "nom": "Voyageur"
       }
     ],
     "actions": {
