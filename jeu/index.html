@@ -11,8 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/jeu/assets/index-Ck3bike_.js"></script>
-  <link rel="stylesheet" crossorigin href="/jeu/assets/index-ixv2GhQo.css">
+  <script type="module" crossorigin src="/jeu/assets/index-DAhuxhc0.js"></script>
+  <link rel="stylesheet" crossorigin href="/jeu/assets/index-CPUMVsht.css">
 </head>
 <body>
   <canvas id="scene" aria-label="Village en 3D"></canvas>
@@ -139,6 +139,37 @@
       </div>
       <a class="cle__rgpd" id="cle-rgpd" target="_blank" rel="noopener"></a>
     </form>
+  </div>
+
+  <!-- Galerie des projets : fiche d'un projet -->
+  <div id="projet" class="overlay" hidden>
+    <div class="projet card" role="dialog" aria-labelledby="projet-titre">
+      <button class="projet__close" id="projet-fermer" type="button" aria-label="Fermer">&times;</button>
+      <div class="projet__vue" id="projet-fiche">
+        <img class="projet__logo" id="projet-logo" alt="" width="96" height="96">
+        <p class="panel__kicker" id="projet-kicker"></p>
+        <h2 id="projet-titre"></h2>
+        <dl class="projet__infos">
+          <dt id="projet-pour-t"></dt><dd id="projet-pour"></dd>
+          <dt id="projet-resout-t"></dt><dd id="projet-resout"></dd>
+        </dl>
+        <div class="projet__actions">
+          <button class="btn btn--pierre" id="projet-demo" type="button"></button>
+          <button class="btn btn--miel" id="projet-veux" type="button"></button>
+        </div>
+      </div>
+      <div class="projet__vue projet__vue--video" id="projet-video" hidden>
+        <button class="btn btn--pierre projet__retour" type="button"></button>
+        <video id="projet-player" controls playsinline preload="none"></video>
+      </div>
+      <div class="projet__vue projet__vue--rdv" id="projet-rdv" hidden>
+        <button class="btn btn--pierre projet__retour" type="button"></button>
+        <h3 id="projet-rdv-titre"></h3>
+        <p id="projet-rdv-texte"></p>
+        <iframe id="projet-agenda" title="" loading="lazy"></iframe>
+        <a class="btn btn--pierre js-rdv" id="projet-agenda-lien" target="_blank" rel="noopener"></a>
+      </div>
+    </div>
   </div>
 
   <!-- Dialogue de la serveuse -->

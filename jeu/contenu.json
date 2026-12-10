@@ -319,6 +319,31 @@
       "urlIntegration": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3MiZd9AKNgxgn_zH7yGR4xeAr9dZeuyuOsfNjdAArelNfpFU2BzA_2Hp2tRGEUHmxs2cAGG13k?gv=true"
     }
   ],
+  "galerie": {
+    "surtitre": "Galerie des projets",
+    "action": "Découvrir",
+    "pourTitre": "Pour qui",
+    "resoutTitre": "Ce que ça résout",
+    "demo": "Démonstration",
+    "jeLeVeux": "Je le veux",
+    "retour": "Retour",
+    "fermer": "Fermer",
+    "rdvTitre": "Réserver un appel",
+    "rdvTexte": "Choisissez un créneau dans l'agenda.",
+    "projets": [
+      {
+        "id": "coup-de-main",
+        "titre": "Coup de Main",
+        "logo": "projets/coup-de-main/logo.svg",
+        "couleur": "#1766B5",
+        "format": "mobile",
+        "pour": "Les associations",
+        "resout": "Permet aux membres de suivre leurs projets.",
+        "teaser": "projets/coup-de-main/teaser.mp4",
+        "affiche": "projets/coup-de-main/teaser.jpg"
+      }
+    ]
+  },
   "coffre": {
     "surtitre": "Ressources gratuites",
     "titre": "Le coffre du village",
@@ -403,6 +428,10 @@
       "coffre": {
         "points": 20,
         "texte": "Coffre ouvert"
+      },
+      "projet": {
+        "points": 15,
+        "texte": "Projet découvert"
       },
       "ressource": {
         "points": 10,
