@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comment prendre une décision rationnelle | Axel Brunon</title>
+<meta name="description" content="Grille de décision gratuite : listez vos options et vos critères, donnez un poids à chaque critère, notez de 0 à 10. Le classement se calcule tout seul.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<style>
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/source-serif-4-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/source-serif-4-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+/* Charte axelbrunon.fr : fond clair, un seul orange (les boutons), le bleu pour liens et surtitres. */
+:root{--bg:#F6F8FB;--alt:#ECF1F8;--surface:#FFFFFF;--line:#D8E0EC;--ink:#0E1830;--soft:#46536E;--action:#B84D00;--action-hover:#9A4000;--accent:#0A6C9C;--serif:'Source Serif 4',Georgia,serif;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15;margin:0;letter-spacing:-.01em}
+h1 em,h2 em{font-style:italic;font-weight:400}
+p{margin:0}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+section{padding:clamp(40px,6vw,72px) 0}
+.alt{background:var(--alt)}
+.eyebrow{display:block;margin-bottom:12px;color:var(--accent);font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:8px;border:1.5px solid transparent;font:600 .98rem/1.2 var(--sans);text-decoration:none;cursor:pointer;background:transparent}
+.btn-main{background:var(--action);color:#fff}.btn-main:hover{background:var(--action-hover)}
+.btn-line{border-color:var(--line);color:var(--ink);background:var(--surface)}.btn-line:hover{border-color:var(--ink)}
+.link{border:0;background:none;padding:10px 4px;color:var(--accent);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.head{padding-top:clamp(32px,5vw,56px)}
+.brand{color:var(--ink);text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.15rem}
+.brand small{display:block;font-family:var(--sans);font-weight:400;font-size:.78rem;color:var(--soft)}
+h1{margin-top:36px;font-size:clamp(2rem,1.4rem + 2.4vw,3rem);max-width:22ch;text-wrap:balance}
+.lead{margin-top:14px;max-width:60ch;color:var(--soft)}
+.q{margin-top:28px;max-width:560px}
+.q label{display:block;font-size:.88rem;font-weight:500;color:var(--soft);margin-bottom:6px}
+.q input{width:100%;min-height:48px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:1.05rem}
+</style>
+<header class="wrap head">
+<a class="brand" href="https://axelbrunon.fr/" target="_top">Axel Brunon<small>Bras droit | COO freelance</small></a>
+<h1>Comment prendre une décision <em>rationnelle</em></h1>
+<p class="lead">Listez vos options, donnez un poids à ce qui compte, notez de 0 à 10. Le classement se calcule sous vos yeux, seul ou en équipe.</p>
+<p class="lead" style="margin-top:10px;font-size:.95rem">J’ai utilisé cette grille pour sélectionner des candidats, choisir quel produit ou service développer, ou aider un client à prioriser ses cibles. Les participants adorent cette approche. J’espère qu’elle vous apportera de la clarté.</p>
+<div class="q"><label for="question">La décision à prendre</label><input id="question" type="text" maxlength="120" placeholder="Ex. : quel logiciel de devis choisir ?"></div>
+</header>
+
+<style>
+.board{margin-top:28px;display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;align-items:start}
+@media(max-width:940px){.board{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:max-content;min-width:100%}
+th,td{padding:10px 8px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--line)}
+thead th{font-size:.8rem;font-weight:500;color:var(--soft)}
+.cw{width:90px}
+.cell{display:flex;gap:2px;align-items:center}
+.txt{border:1px solid transparent;border-radius:6px;padding:8px;background:transparent;font-size:16px;font-weight:500}
+.txt:hover,.txt:focus{border-color:var(--line)}
+.cname .txt{width:176px}
+@media(max-width:600px){.cname .txt{width:136px}}
+.opt .txt{width:100px;text-align:center;font-weight:600}
+.del{flex:none;width:30px;height:30px;border:0;border-radius:6px;background:transparent;color:#8A96AE;cursor:pointer;font-size:17px;line-height:1}
+.del:hover{color:var(--ink);background:var(--alt)}
+select{width:100%;min-width:68px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);padding:0 8px;font-size:16px}
+.note{width:100%;min-width:60px;max-width:80px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-align:center;font-size:16px;font-variant-numeric:tabular-nums}
+.note.bad{border-color:#B42318;color:#B42318}
+tfoot td{border-bottom:0;font-weight:600}
+tfoot .sc{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
+tfoot .sc small{font-size:.75rem;color:var(--soft);font-weight:400}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 12px;border-top:1px solid var(--line)}
+.tools .sp{flex:1}
+.hint{margin-top:12px;font-size:.88rem;color:var(--soft);max-width:72ch}
+.swipe{display:none;padding:10px 12px 0;font-size:.85rem;color:var(--soft)}
+@media(max-width:700px){.swipe{display:block}}
+.res{padding:22px}
+.res h2{font-size:1.35rem}
+.rk{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:14px}
+.rk li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:baseline}
+.rk .nm{overflow-wrap:anywhere}.rk .pt{font-variant-numeric:tabular-nums;color:var(--soft);white-space:nowrap}
+.rk .bar{grid-column:1/3;height:6px;border-radius:3px;background:var(--alt);overflow:hidden}
+.rk .bar i{display:block;height:100%;background:#9DB3CC;border-radius:3px;transition:width .3s ease}
+.rk li.first .nm,.rk li.first .pt{font-weight:600;color:var(--ink)}
+.rk li.first .bar i{background:var(--accent)}
+.msg{margin-top:16px;font-size:.9rem;color:var(--soft)}
+.msg:empty{display:none}
+.res .btn{margin-top:20px;width:100%}
+.ex{margin-top:10px;font-size:.85rem;color:var(--soft)}
+</style>
+<main class="wrap">
+<div class="board">
+<div>
+<div class="panel">
+<p class="swipe">Faites glisser le tableau pour voir toutes les options.</p>
+<div class="scroll"><table id="grid"></table></div>
+<div class="tools">
+<button class="btn btn-line" id="addO" type="button">+ Option</button>
+<button class="btn btn-line" id="addC" type="button">+ Critère</button>
+<span class="sp"></span>
+<button class="link" id="ex" type="button">Revoir l’exemple</button>
+<button class="link" id="zero" type="button">Partir de zéro</button>
+</div>
+</div>
+<p class="hint">Poids : 1 = secondaire, 3 = important, 5 = essentiel. Note : 0 = très mauvais, 10 = excellent.</p>
+<p class="ex" id="exnote">Exemple fictif : le choix d’un logiciel de devis.</p>
+</div>
+<aside class="panel res" aria-live="polite">
+<h2>Le classement</h2>
+<ol class="rk" id="rank"></ol>
+<p class="msg" id="msg"></p>
+<button class="btn btn-line" id="print" type="button">Imprimer la grille</button>
+</aside>
+</div>
+</main>
+
+<style>
+.rules{margin-top:clamp(40px,6vw,72px)}
+.rules h2{font-size:clamp(1.6rem,1.2rem + 1.4vw,2.2rem)}
+.rl{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:760px){.rl{grid-template-columns:minmax(0,1fr);gap:18px}}
+.rl h3{font-size:1.15rem;margin-bottom:6px}
+.rl p{color:var(--soft)}
+.cta .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{font-size:clamp(1.5rem,1.2rem + 1.2vw,2rem)}
+.cta p{margin-top:8px;color:var(--soft)}
+.foot{padding:22px 0 32px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--soft)}
+@media print{.tools,.hint,.ex,.swipe,.del,#print,.cta,.rules{display:none!important}.board{grid-template-columns:minmax(0,1fr)}body{background:#fff}}
+</style>
+<section class="wrap rules" style="padding:0">
+<span class="eyebrow">La méthode</span>
+<h2>3 règles <em>à respecter</em></h2>
+<ol class="rl">
+<li><h3>10 veut dire « le mieux »</h3><p>Pour le prix ou le délai, l’option la plus avantageuse reçoit la note la plus haute.</p></li>
+<li><h3>Les poids avant les notes</h3><p>Sinon, vous réglez les poids pour faire gagner l’option que vous préfériez déjà.</p></li>
+<li><h3>En équipe, chacun note de son côté</h3><p>Puis vous comparez. Un écart de plus de 3 points sur une note mérite une discussion.</p></li>
+</ol>
+</section>
+<section class="alt cta" style="margin-top:clamp(40px,6vw,72px)">
+<div class="wrap"><div><h2>Quels défis rencontrez-vous <em>actuellement ?</em></h2><p>Parlons-en 30 minutes, sans engagement.</p></div>
+<a class="btn btn-main" href="https://calendar.app.google/XDpeHXV7bzomEqcf6" target="_blank" rel="noopener">Réserver un échange de 30 min</a></div>
+</section>
+<footer class="wrap foot"><span>Vos données restent dans votre navigateur. Rien n’est envoyé.</span><a href="https://axelbrunon.fr/" target="_top" style="color:var(--accent)">axelbrunon.fr</a></footer>
+
+<script>
+{
+const KEY='ab-grille-decision-v1';
+const EX=()=>({q:'Quel logiciel de devis choisir ?',o:['Logiciel A','Logiciel B','Logiciel C'],
+ c:[{n:'Prix',w:3},{n:'Prise en main',w:5},{n:'Lien avec la compta',w:4},{n:'Support',w:2}],
+ s:[[6,4,9],[5,9,3],[8,8,2],[5,8,5]],ex:true});
+const ZERO=()=>({q:'',o:['Option 1','Option 2'],c:[{n:'Critère 1',w:3},{n:'Critère 2',w:3}],s:[['',''],['','']],ex:false});
+let st;
+try{st=JSON.parse(localStorage.getItem(KEY))}catch(e){st=null}
+if(!st||!Array.isArray(st.o)||!Array.isArray(st.c)||!Array.isArray(st.s))st=EX();
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const W=['','1','2','3','4','5'];
+const num=v=>{if(v===''||v==null)return null;const n=Number(String(v).replace(',','.'));return Number.isFinite(n)?n:null};
+function scores(){
+ const wsum=st.c.reduce((a,c)=>a+Number(c.w),0)||1;
+ return st.o.map((name,j)=>{let raw=0,miss=0,bad=0;
+  st.c.forEach((c,i)=>{const n=num(st.s[i]?.[j]);if(n==null){miss++;return}if(n<0||n>10){bad++;return}raw+=n*c.w});
+  return{name:name||`Option ${j+1}`,raw,pct:Math.round(raw/(10*wsum)*100),miss,bad,j}});
+}
+function build(){
+ const t=$('grid');
+ let h='<thead><tr><th class="cname" scope="col">Critère</th><th class="cw" scope="col">Poids</th>';
+ st.o.forEach((o,j)=>h+=`<th class="opt" scope="col"><div class="cell"><input class="txt" data-o="${j}" value="${esc(o)}" aria-label="Nom de l’option ${j+1}" maxlength="40">${st.o.length>2?`<button class="del" type="button" data-do="${j}" aria-label="Supprimer l’option ${esc(o)}">×</button>`:''}</div></th>`);
+ h+='</tr></thead><tbody>';
+ st.c.forEach((c,i)=>{
+  h+=`<tr><th scope="row" class="cname"><div class="cell">${st.c.length>1?`<button class="del" type="button" data-dc="${i}" aria-label="Supprimer le critère ${esc(c.n)}">×</button>`:''}<input class="txt" data-c="${i}" value="${esc(c.n)}" aria-label="Nom du critère ${i+1}" maxlength="50"></div></th>`;
+  h+=`<td class="cw"><select data-w="${i}" aria-label="Poids du critère ${esc(c.n)}">${[1,2,3,4,5].map(v=>`<option value="${v}"${v==c.w?' selected':''}>${W[v]}</option>`).join('')}</select></td>`;
+  st.o.forEach((o,j)=>h+=`<td><input class="note" data-i="${i}" data-j="${j}" type="text" inputmode="decimal" maxlength="4" value="${esc(st.s[i]?.[j]??'')}" aria-label="Note de ${esc(o)} pour ${esc(c.n)}, de 0 à 10" placeholder="–"></td>`);
+  h+='</tr>'});
+ h+='</tbody><tfoot><tr><td colspan="2">Score pondéré</td>';
+ st.o.forEach((o,j)=>h+=`<td class="sc" id="sc${j}"></td>`);
+ t.innerHTML=h+'</tr></tfoot>';
+ $('question').value=st.q||'';
+ $('exnote').hidden=!st.ex;
+ update();
+}
+function update(){
+ const sc=scores();const best=Math.max(...sc.map(s=>s.pct));
+ sc.forEach(s=>{const el=$('sc'+s.j);if(el){el.innerHTML=`${s.pct}<small> /100</small>`;el.style.color=(s.pct===best&&best>0)?'var(--accent)':''}});
+ document.querySelectorAll('.note').forEach(el=>{const n=num(el.value);el.classList.toggle('bad',el.value!==''&&(n==null||n<0||n>10))});
+ const r=[...sc].sort((a,b)=>b.pct-a.pct);
+ $('rank').innerHTML=r.map((s,k)=>`<li class="${k===0&&s.pct>0?'first':''}"><span class="nm">${k+1}. ${esc(s.name)}</span><span class="pt">${s.pct}/100</span><span class="bar"><i style="width:${s.pct}%"></i></span></li>`).join('');
+ const miss=sc.reduce((a,s)=>a+s.miss,0),bad=sc.reduce((a,s)=>a+s.bad,0);
+ let m='';
+ if(bad)m=`${bad} note${bad>1?'s':''} hors de l’échelle de 0 à 10 : corrigez-la${bad>1?'s':''} pour un classement juste.`;
+ else if(miss)m=`Il manque ${miss} note${miss>1?'s':''}. Une case vide compte pour 0.`;
+ else if(r.length>1&&r[0].pct-r[1].pct<5&&r[0].pct>0)m=`Écart faible entre « ${esc(r[0].name)} » et « ${esc(r[1].name)} ». Regardez leurs notes sur vos critères les plus lourds avant de trancher.`;
+ $('msg').innerHTML=m;
+ save();
+}
+const grid=$('grid');
+grid.addEventListener('input',e=>{const d=e.target.dataset;st.ex=false;$('exnote').hidden=true;
+ if(d.o!==undefined)st.o[+d.o]=e.target.value;
+ else if(d.c!==undefined)st.c[+d.c].n=e.target.value;
+ else if(d.i!==undefined){st.s[+d.i]=st.s[+d.i]||[];st.s[+d.i][+d.j]=e.target.value}
+ update()});
+grid.addEventListener('change',e=>{const d=e.target.dataset;if(d.w!==undefined){st.c[+d.w].w=+e.target.value;st.ex=false;update()}});
+grid.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.do!==undefined){const j=+b.dataset.do;st.o.splice(j,1);st.s.forEach(r=>r.splice(j,1))}
+ else if(b.dataset.dc!==undefined){const i=+b.dataset.dc;st.c.splice(i,1);st.s.splice(i,1)}
+ st.ex=false;build()});
+$('question').addEventListener('input',e=>{st.q=e.target.value;save()});
+$('addO').addEventListener('click',()=>{if(st.o.length>=6)return;st.o.push(`Option ${st.o.length+1}`);st.s.forEach(r=>r.push(''));st.ex=false;build();const ins=grid.querySelectorAll('[data-o]');ins[ins.length-1].select()});
+$('addC').addEventListener('click',()=>{if(st.c.length>=10)return;st.c.push({n:`Critère ${st.c.length+1}`,w:3});st.s.push(st.o.map(()=>''));st.ex=false;build();const ins=grid.querySelectorAll('[data-c]');ins[ins.length-1].select()});
+$('ex').addEventListener('click',()=>{st=EX();build()});
+$('zero').addEventListener('click',()=>{st=ZERO();build();$('question').focus()});
+$('print').addEventListener('click',()=>{try{window.print()}catch(e){}});
+build();
+}
+</script>
+</body>
+</html>

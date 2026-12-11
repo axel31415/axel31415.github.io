@@ -307,8 +307,26 @@
         "id": "ressource-1",
         "type": "Checklist",
         "titre": "Croissance et trésorerie tendue",
-        "texte": "31 points à cocher pour financer votre croissance sans mettre votre entreprise en danger.",
+        "texte": "31 actions pour piloter votre trésorerie.",
         "url": "https://axelbrunon.fr/r/checklist-tresorerie-c7f2.pdf",
+        "lire": true,
+        "telecharger": true
+      },
+      {
+        "id": "ressource-2",
+        "type": "Outil",
+        "titre": "Comment prendre une décision rationnelle",
+        "texte": "Classez vos options selon vos critères et leur importance.",
+        "url": "https://axelbrunon.fr/r/decision-rationnelle-98c7.html",
+        "lire": true,
+        "telecharger": false
+      },
+      {
+        "id": "ressource-3",
+        "type": "Fiche PDF",
+        "titre": "Comment confier des responsabilités et des objectifs",
+        "texte": "Une page pour confier un objectif à un manager, avec un exemple rempli et une fiche à compléter.",
+        "url": "https://axelbrunon.fr/r/confier-responsabilites-a126.pdf",
         "lire": true,
         "telecharger": true
       }
