@@ -290,8 +290,45 @@
         "resout": "Permet aux membres de suivre leurs projets.",
         "teaser": "projets/coup-de-main/teaser.mp4",
         "affiche": "projets/coup-de-main/teaser.jpg"
+      },
+      {
+        "id": "kostaud",
+        "titre": "Kostaud",
+        "logo": "projets/kostaud/logo.png",
+        "couleur": "#141416",
+        "format": "mobile",
+        "pour": "Les pratiquants de musculation et les coachs",
+        "resout": "Créer et partager des séances, suivre ses progrès. Permet aux coachs sportifs de créer et suivre à distance leurs clients.",
+        "diapos": [
+          {
+            "image": "projets/kostaud/1-creer.webp",
+            "titre": "Créez votre séance série par série",
+            "texte": "Pour chaque série : la charge, les répétitions et le temps de repos. Ajoutez une date, elle part dans Google Agenda."
+          },
+          {
+            "image": "projets/kostaud/2-direct.webp",
+            "titre": "Cochez vos séries en salle",
+            "texte": "Un geste par série. Le minuteur de repos démarre tout seul, et chaque nouveau record est repéré."
+          },
+          {
+            "image": "projets/kostaud/3-bilan.webp",
+            "titre": "Votre bilan en 10 secondes",
+            "texte": "Votre ressenti, les répétitions vraiment faites et vos notes. De quoi ajuster la prochaine séance."
+          },
+          {
+            "image": "projets/kostaud/4-rythme.webp",
+            "titre": "Gardez le rythme",
+            "texte": "Un objectif de séances par semaine, votre série de semaines réussies et vos records, dès l’accueil."
+          },
+          {
+            "image": "projets/kostaud/5-coachs.webp",
+            "titre": "Pensé aussi pour les coachs",
+            "texte": "Le coach suit ses clients, voit leurs séances et leur envoie les prochaines en un clic."
+          }
+        ]
       }
-    ]
+    ],
+    "suivant": "Suivant"
   },
   "coffre": {
     "surtitre": "Ressources gratuites",

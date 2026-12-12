@@ -10,9 +10,9 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2218%22 r=%2213%22 fill=%22%238DAA5B%22/%3E%3Ccircle cx=%2216%22 cy=%2222%22 r=%226%22 fill=%22%23E8A93B%22/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="/jeu/assets/index-C6NvQhNw.js"></script>
-  <link rel="stylesheet" crossorigin href="/jeu/assets/index-DbSIRHXy.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="/jeu/assets/index-C5cu07UY.js"></script>
+  <link rel="stylesheet" crossorigin href="/jeu/assets/index-CFMftBsi.css">
 </head>
 <body>
   <canvas id="scene" aria-label="Village en 3D"></canvas>
@@ -161,6 +161,22 @@
         <button class="btn btn--pierre projet__retour" type="button"></button>
         <video id="projet-player" controls playsinline preload="none"></video>
       </div>
+      <div class="projet__vue projet__vue--diapos" id="projet-diapos" hidden>
+        <button class="btn btn--pierre projet__retour" type="button"></button>
+        <div class="diapo">
+          <div class="diapo__cadre" id="diapo-cadre"><img id="diapo-img" alt="" decoding="async"></div>
+          <div class="diapo__texte">
+            <p class="diapo__num" id="diapo-num"></p>
+            <h3 id="diapo-titre"></h3>
+            <p id="diapo-desc"></p>
+            <div class="diapo__nav">
+              <button class="btn btn--pierre diapo__fleche" id="diapo-prec" type="button" aria-label="Précédent">&#8249;</button>
+              <div class="diapo__points" id="diapo-points"></div>
+              <button class="btn btn--miel diapo__suiv" id="diapo-suiv" type="button"></button>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="projet__vue projet__vue--rdv" id="projet-rdv" hidden>
         <button class="btn btn--pierre projet__retour" type="button"></button>
         <h3 id="projet-rdv-titre"></h3>
@@ -199,6 +215,6 @@
   <button id="btn-talk" class="btn btn--miel talk" hidden>Parler</button>
   <div id="joystick" class="joystick" hidden><div class="joystick__knob"></div></div>
   <div id="joystick-cam" class="joystick joystick--cam" hidden aria-hidden="true"><div class="joystick__knob"></div></div>
-
+
 </body>
 </html>
