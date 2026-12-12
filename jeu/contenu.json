@@ -114,6 +114,28 @@
       }
     ]
   },
+  "scribe": {
+    "note": "Jeanne, la scribe, à son pupitre dans l'auberge. La discussion se lance avec « Parler ». qui : J = le joueur, S = Jeanne.",
+    "enseigne": "Scribe",
+    "lignes": [
+      {
+        "qui": "J",
+        "texte": "C'est une bonne situation ça, scribe ?"
+      },
+      {
+        "qui": "S",
+        "texte": "Une bonne situation ? Disons que j'ai toujours une plume à la main et de l'encre jusqu'aux coudes !"
+      },
+      {
+        "qui": "S",
+        "texte": "Je m'appelle Jeanne. Ici, je consigne ce qui compte : ce qui a été construit, pour qui, et à quoi ça sert."
+      },
+      {
+        "qui": "S",
+        "texte": "Les projets d'Axel ? Ils sont exposés dehors, à l'est de la place. Allez donc y jeter un œil !"
+      }
+    ]
+  },
   "ardoise": {
     "titre": "À la carte",
     "offres": [
@@ -270,7 +292,6 @@
   ],
   "galerie": {
     "surtitre": "Galerie des projets",
-    "panneau": "Projets",
     "action": "Voir",
     "pourTitre": "Pour qui",
     "resoutTitre": "Ce que ça résout",
@@ -344,7 +365,7 @@
           {
             "image": "projets/kostaud/4-rythme.webp",
             "titre": "Gardez le rythme",
-            "texte": "Un objectif de séances par semaine, votre série de semaines réussies et vos records, dès l’accueil."
+            "texte": "Un objectif de séances par semaine, votre série de semaines réussies et vos records, dès l'accueil."
           },
           {
             "image": "projets/kostaud/5-coachs.webp",
@@ -419,6 +440,10 @@
       "groupe": {
         "points": 15,
         "texte": "Conversation écoutée"
+      },
+      "scribe": {
+        "points": 10,
+        "texte": "Discussion avec Jeanne"
       },
       "ardoise": {
         "points": 10,
