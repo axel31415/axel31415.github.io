@@ -270,6 +270,7 @@
   ],
   "galerie": {
     "surtitre": "Galerie des projets",
+    "panneau": "Projets",
     "action": "Voir",
     "pourTitre": "Pour qui",
     "resoutTitre": "Ce que ça résout",
@@ -288,8 +289,33 @@
         "format": "mobile",
         "pour": "Les associations",
         "resout": "Permet aux membres de suivre leurs projets.",
-        "teaser": "projets/coup-de-main/teaser.mp4",
-        "affiche": "projets/coup-de-main/teaser.jpg"
+        "diapos": [
+          {
+            "image": "projets/coup-de-main/1-accueil.webp",
+            "titre": "Tout l'événement d'un coup d'œil",
+            "texte": "Dès l'accueil : le compte à rebours, l'avancement, les tâches sans personne et les places libres le jour J."
+          },
+          {
+            "image": "projets/coup-de-main/2-taches.webp",
+            "titre": "Chacun choisit sa tâche",
+            "texte": "Les tâches sont classées par échéance. Un geste pour dire « Je m'en occupe », et tout le monde voit qui fait quoi."
+          },
+          {
+            "image": "projets/coup-de-main/3-jourj.webp",
+            "titre": "Les créneaux du jour J",
+            "texte": "Installation, buvette, rangement : chaque parent s'inscrit au créneau qui lui convient, sans dépasser les places prévues."
+          },
+          {
+            "image": "projets/coup-de-main/4-partage.webp",
+            "titre": "Relancez sur WhatsApp en un clic",
+            "texte": "Le message est prêt : ce qui reste à faire, les places libres et le lien pour s'inscrire."
+          },
+          {
+            "image": "projets/coup-de-main/5-bureau.webp",
+            "titre": "Le bureau garde la main",
+            "texte": "Un événement créé à partir d'un modèle, les parents inscrits, le lien d'invitation. Sans mot de passe, avec un simple code."
+          }
+        ]
       },
       {
         "id": "kostaud",
