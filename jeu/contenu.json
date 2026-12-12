@@ -373,6 +373,43 @@
             "texte": "Le coach suit ses clients, voit leurs séances et leur envoie les prochaines en un clic."
           }
         ]
+      },
+      {
+        "id": "prospection-video",
+        "titre": "Prospection vidéo",
+        "logo": "projets/prospection-video/logo.svg",
+        "ecran": "projets/prospection-video/ecran.webp",
+        "couleur": "#E8781A",
+        "format": "mobile",
+        "pour": "Ceux qui font de la prospection commerciale",
+        "resout": "Créer du lien grâce à une vidéo personnalisée, directement depuis un email. Personnellement, je suis passé de 45 minutes à 5 minutes avec cet outil.",
+        "diapos": [
+          {
+            "image": "projets/prospection-video/1-tournage.webp",
+            "titre": "Filmez-vous sur le site du prospect",
+            "texte": "Partagez l'onglet de son site : votre webcam s'affiche en bulle par-dessus. Vous parlez de son entreprise, pas d'un modèle générique."
+          },
+          {
+            "image": "projets/prospection-video/2-pret.webp",
+            "titre": "Tout est prêt en 2 à 5 minutes",
+            "texte": "Le studio fabrique la vidéo, le GIF de l'email, la vignette LinkedIn et la page de la vidéo. Il ne reste qu'à copier."
+          },
+          {
+            "image": "projets/prospection-video/3-email.webp",
+            "titre": "Un GIF cliquable dans l'email",
+            "texte": "Dès l'ouverture du mail, le prospect voit votre bulle et le bouton lecture. Un clic, et il arrive sur sa vidéo."
+          },
+          {
+            "image": "projets/prospection-video/4-page.webp",
+            "titre": "Une page vidéo à son nom",
+            "texte": "« Une vidéo pour Claire, de Atelier Lumen » : la vidéo, puis un bouton pour réserver un échange dans votre agenda."
+          },
+          {
+            "image": "projets/prospection-video/5-suivi.webp",
+            "titre": "Vous savez qui a regardé",
+            "texte": "Page ouverte, vidéo lancée, 50 % vus, clic sur le rendez-vous : chaque étape est suivie, avec votre taux de lecture."
+          }
+        ]
       }
     ],
     "suivant": "Suivant"
