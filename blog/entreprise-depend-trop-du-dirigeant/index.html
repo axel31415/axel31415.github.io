@@ -23,7 +23,7 @@
 <link rel="alternate" type="application/rss+xml" title="Blog d'Axel Brunon" href="/blog/feed.xml">
 <link rel="preload" href="/fonts/source-serif-4-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/blog/blog.css?v=21aabdcc">
+<link rel="stylesheet" href="/blog/blog.css?v=07934ff4">
 <meta property="article:published_time" content="2026-10-26">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Votre entreprise dépend-elle trop de vous ? 6 signes à vérifier", "description": "6 signes qu'une entreprise repose trop sur son dirigeant, et par où commencer pour la rendre plus autonome.", "datePublished": "2026-10-26", "mainEntityOfPage": "https://axelbrunon.fr/blog/entreprise-depend-trop-du-dirigeant/", "image": "https://axelbrunon.fr/img/og-accueil.jpg", "inLanguage": "fr-FR", "author": {"@type": "Person", "name": "Axel Brunon", "jobTitle": "COO freelance", "url": "https://axelbrunon.fr/"}, "publisher": {"@type": "Person", "name": "Axel Brunon", "url": "https://axelbrunon.fr/"}}</script>
 </head>
@@ -36,7 +36,7 @@
     <li><a href="/#a-propos">À propos</a></li>
     <li><a href="/blog/" aria-current="page">Blog</a></li>
     <li><a href="/ressources/">Ressources</a></li>
-    <li><a href="/jeu/">Version jeu</a></li>
+    <li><a class="lien-jeu" href="/jeu/">Version jeu<span class="lien-jeu__pastille" aria-hidden="true"></span></a></li>
   </ul></nav>
   <a class="btn btn-main btn-sm" href="https://calendar.app.google/XDpeHXV7bzomEqcf6" target="_blank" rel="noopener">Réserver 30 min</a>
   <button class="burger" type="button" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -135,6 +135,30 @@
   </ul>
 </div></footer>
 <script>
+/* pastille du lien Version jeu : disparaît après un premier clic */
+try{if(localStorage.getItem("jeu-vu"))document.documentElement.classList.add("jeu-vu")}catch(e){}
+document.querySelectorAll(".lien-jeu").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("jeu-vu","1")}catch(e){}})});
+/* bulle « Nouveau » sous le lien Version jeu : une seule fois par visiteur, sur ordinateur, après le choix des cookies */
+(function(){
+  var lien=document.querySelector(".menu .lien-jeu");
+  try{if(!lien||localStorage.getItem("jeu-bulle")||localStorage.getItem("jeu-vu"))return}catch(e){return}
+  if(!matchMedia("(min-width: 861px)").matches)return;
+  function montrer(){
+    try{localStorage.setItem("jeu-bulle","1")}catch(e){}
+    var b=document.createElement("a");b.className="bulle-jeu";b.href="/jeu/";
+    b.innerHTML="<b>Nouveau</b> Visitez le site en mode jeu";
+    b.addEventListener("click",function(){try{localStorage.setItem("jeu-vu","1")}catch(e){}});
+    lien.parentNode.appendChild(b);
+    requestAnimationFrame(function(){b.classList.add("visible")});
+    setTimeout(function(){b.classList.remove("visible");setTimeout(function(){b.remove()},400)},5000);
+  }
+  function attendre(){
+    if(document.getElementById("bandeau-cookies"))return setTimeout(attendre,500);
+    setTimeout(montrer,1500);
+  }
+  window.addEventListener("load",attendre);
+})();
+
   (function () {
     var head = document.querySelector('.site-head'), burger = document.querySelector('.burger');
     if (!burger) return;

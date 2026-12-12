@@ -29,7 +29,7 @@
 <link rel="preload" as="image" href="/img/accueil-echange-1920.webp" imagesrcset="img/accueil-echange-1100.webp 1100w, img/accueil-echange-1920.webp 1920w" imagesizes="100vw">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Axel Brunon, bras droit et COO freelance","description":"COO externalisé et bras droit des entrepreneurs : plus de résultats, moins de dépendance envers le dirigeant. Stratégie, humain, systèmes et IA. Partout en France.","url":"https://axelbrunon.fr/","image":"https://axelbrunon.fr/img/og-accueil.jpg","founder":{"@type":"Person","name":"Axel Brunon","jobTitle":"COO externalisé"},"sameAs":["https://www.linkedin.com/in/axel-brunon-pilotage-d-entreprise/","https://www.youtube.com/@axel.brunon","https://www.instagram.com/axel_brunon_biz/"],"alternateName":["Bras droit du dirigeant","COO freelance","Fractional COO","Directeur des opérations externalisé"],"areaServed":{"@type":"Country","name":"France"},"address":{"@type":"PostalAddress","streetAddress":"Chemin du Mouillon","postalCode":"69420","addressLocality":"Trèves","addressRegion":"Auvergne-Rhône-Alpes","addressCountry":"FR"},"email":"contact@axelbrunon.fr","slogan":"Le bras droit des entrepreneurs"}</script>
 <!-- faq-ld:debut --><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[]}</script><!-- faq-ld:fin -->
-<link rel="stylesheet" href="/site.css?v=d29e9732">
+<link rel="stylesheet" href="/site.css?v=8b15e2e1">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -44,7 +44,7 @@
         <li><a href="#a-propos">À propos</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/ressources/">Ressources</a></li>
-        <li><a href="/jeu/">Version jeu</a></li>
+        <li><a class="lien-jeu" href="/jeu/">Version jeu<span class="lien-jeu__pastille" aria-hidden="true"></span></a></li>
       </ul>
     </nav>
     <a class="btn btn-main" href="https://calendar.app.google/XDpeHXV7bzomEqcf6" target="_blank" rel="noopener">Réserver 30 min</a>
@@ -259,6 +259,30 @@
 </footer>
 
 <script>
+/* pastille du lien Version jeu : disparaît après un premier clic */
+try{if(localStorage.getItem("jeu-vu"))document.documentElement.classList.add("jeu-vu")}catch(e){}
+document.querySelectorAll(".lien-jeu").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("jeu-vu","1")}catch(e){}})});
+/* bulle « Nouveau » sous le lien Version jeu : une seule fois par visiteur, sur ordinateur, après le choix des cookies */
+(function(){
+  var lien=document.querySelector(".menu .lien-jeu");
+  try{if(!lien||localStorage.getItem("jeu-bulle")||localStorage.getItem("jeu-vu"))return}catch(e){return}
+  if(!matchMedia("(min-width: 861px)").matches)return;
+  function montrer(){
+    try{localStorage.setItem("jeu-bulle","1")}catch(e){}
+    var b=document.createElement("a");b.className="bulle-jeu";b.href="/jeu/";
+    b.innerHTML="<b>Nouveau</b> Visitez le site en mode jeu";
+    b.addEventListener("click",function(){try{localStorage.setItem("jeu-vu","1")}catch(e){}});
+    lien.parentNode.appendChild(b);
+    requestAnimationFrame(function(){b.classList.add("visible")});
+    setTimeout(function(){b.classList.remove("visible");setTimeout(function(){b.remove()},400)},5000);
+  }
+  function attendre(){
+    if(document.getElementById("bandeau-cookies"))return setTimeout(attendre,500);
+    setTimeout(montrer,1500);
+  }
+  window.addEventListener("load",attendre);
+})();
+
   /* menu mobile */
   (function () {
     var head = document.querySelector('.site-head'), burger = document.querySelector('.burger');

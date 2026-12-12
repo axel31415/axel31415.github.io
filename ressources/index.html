@@ -25,7 +25,7 @@
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/source-serif-4-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css?v=d29e9732">
+<link rel="stylesheet" href="/site.css?v=8b15e2e1">
 <style>
   .ressources { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
   .ressources .card:hover { transform: none; border-color: var(--line); }
@@ -62,7 +62,7 @@
         <li><a href="/#a-propos">À propos</a></li>
         <li><a href="/blog/">Blog</a></li>
         <li><a href="/ressources/" aria-current="page">Ressources</a></li>
-        <li><a href="/jeu/">Version jeu</a></li>
+        <li><a class="lien-jeu" href="/jeu/">Version jeu<span class="lien-jeu__pastille" aria-hidden="true"></span></a></li>
       </ul>
     </nav>
     <a class="btn btn-main" href="https://calendar.app.google/XDpeHXV7bzomEqcf6" target="_blank" rel="noopener">Réserver 30 min</a>
@@ -164,6 +164,30 @@
 </footer>
 
 <script>
+/* pastille du lien Version jeu : disparaît après un premier clic */
+try{if(localStorage.getItem("jeu-vu"))document.documentElement.classList.add("jeu-vu")}catch(e){}
+document.querySelectorAll(".lien-jeu").forEach(function(a){a.addEventListener("click",function(){try{localStorage.setItem("jeu-vu","1")}catch(e){}})});
+/* bulle « Nouveau » sous le lien Version jeu : une seule fois par visiteur, sur ordinateur, après le choix des cookies */
+(function(){
+  var lien=document.querySelector(".menu .lien-jeu");
+  try{if(!lien||localStorage.getItem("jeu-bulle")||localStorage.getItem("jeu-vu"))return}catch(e){return}
+  if(!matchMedia("(min-width: 861px)").matches)return;
+  function montrer(){
+    try{localStorage.setItem("jeu-bulle","1")}catch(e){}
+    var b=document.createElement("a");b.className="bulle-jeu";b.href="/jeu/";
+    b.innerHTML="<b>Nouveau</b> Visitez le site en mode jeu";
+    b.addEventListener("click",function(){try{localStorage.setItem("jeu-vu","1")}catch(e){}});
+    lien.parentNode.appendChild(b);
+    requestAnimationFrame(function(){b.classList.add("visible")});
+    setTimeout(function(){b.classList.remove("visible");setTimeout(function(){b.remove()},400)},5000);
+  }
+  function attendre(){
+    if(document.getElementById("bandeau-cookies"))return setTimeout(attendre,500);
+    setTimeout(montrer,1500);
+  }
+  window.addEventListener("load",attendre);
+})();
+
   /* menu mobile */
   (function () {
     var head = document.querySelector('.site-head'), burger = document.querySelector('.burger');
