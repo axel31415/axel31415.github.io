@@ -304,6 +304,7 @@
     "projets": [
       {
         "id": "coup-de-main",
+        "lien": "https://coupdemain.axelbrunon.fr/",
         "titre": "Coup de Main",
         "logo": "projets/coup-de-main/logo.svg",
         "couleur": "#1766B5",
@@ -340,6 +341,7 @@
       },
       {
         "id": "kostaud",
+        "lien": "https://kostaud.axelbrunon.fr/",
         "titre": "Kostaud",
         "logo": "projets/kostaud/logo.png",
         "couleur": "#141416",
