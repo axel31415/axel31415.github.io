@@ -10,12 +10,11 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Ccircle cx=%2216%22 cy=%2218%22 r=%2213%22 fill=%22%238DAA5B%22/%3E%3Ccircle cx=%2216%22 cy=%2222%22 r=%226%22 fill=%22%23E8A93B%22/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
   <!-- Bandeau cookies du site : Google Tag Manager ne se charge qu'après accord (fichier servi par axelbrunon.fr) -->
-  <script src="/consent.js?v=2a1f5041" defer></script>
-  <script type="module" crossorigin src="/jeu/assets/index-Coqiwvdn.js"></script>
-  <link rel="stylesheet" crossorigin href="/jeu/assets/index-FnrwdD8w.css">
+  <script src="/consent.js" defer></script>
+  <script type="module" crossorigin src="/jeu/assets/index-D2gWFmgS.js"></script>
+  <link rel="stylesheet" crossorigin href="/jeu/assets/index-BubM26dj.css">
 </head>
 <body>
   <canvas id="scene" aria-label="Village en 3D"></canvas>
@@ -111,6 +110,11 @@
         <button id="coffre-fermer" class="btn btn--pierre"></button>
       </div>
       <p class="coffre__intro" id="coffre-intro"></p>
+      <div class="coffre__envoi" id="coffre-envoi" hidden>
+        <b id="coffre-envoi-titre"></b>
+        <p id="coffre-envoi-texte"></p>
+        <button id="coffre-changer" class="lien-bouton" type="button"></button>
+      </div>
       <ul class="coffre__list" id="coffre-list"></ul>
       <div class="coffre__reader" id="coffre-reader" hidden>
         <div class="coffre__reader-bar">
@@ -218,7 +222,6 @@
   <button id="btn-talk" class="btn btn--miel talk" hidden>Parler</button>
   <div id="joystick" class="joystick" hidden><div class="joystick__knob"></div></div>
   <div id="joystick-cam" class="joystick joystick--cam" hidden aria-hidden="true"><div class="joystick__knob"></div></div>
-
-
+
 </body>
 </html>

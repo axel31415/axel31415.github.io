@@ -418,7 +418,7 @@
   "coffre": {
     "surtitre": "Ressources gratuites",
     "titre": "Le coffre du village",
-    "intro": "Des ressources offertes par Axel, à lire ici ou à télécharger.",
+    "intro": "Des ressources offertes par Axel. Choisissez celles qui vous intéressent : elles vous sont envoyées par email.",
     "lire": "Lire",
     "telecharger": "Télécharger",
     "bientot": "Bientôt disponible",
@@ -429,41 +429,38 @@
         "id": "ressource-1",
         "type": "Checklist",
         "titre": "Croissance et trésorerie tendue",
-        "texte": "31 actions pour piloter votre trésorerie.",
-        "url": "https://axelbrunon.fr/r/checklist-tresorerie-c7f2.pdf",
-        "lire": true,
-        "telecharger": true
+        "texte": "31 actions pour piloter votre trésorerie."
       },
       {
         "id": "ressource-2",
         "type": "Outil",
         "titre": "Comment prendre une décision rationnelle",
-        "texte": "Classez vos options selon vos critères et leur importance.",
-        "url": "https://axelbrunon.fr/r/decision-rationnelle-98c7.html",
-        "lire": true,
-        "telecharger": false
+        "texte": "Classez vos options selon vos critères et leur importance."
       },
       {
         "id": "ressource-3",
         "type": "Fiche PDF",
         "titre": "Comment confier des responsabilités et des objectifs",
-        "texte": "Une page pour confier un objectif à un manager, avec un exemple rempli et une fiche à compléter.",
-        "url": "https://axelbrunon.fr/r/confier-responsabilites-a126.pdf",
-        "lire": true,
-        "telecharger": true
+        "texte": "Une page pour confier un objectif à un manager, avec un exemple rempli et une fiche à compléter."
       }
     ],
-    "_note": "Les types (PDF, modèle, checklist, vidéo) sont des exemples : remplacez-les par vos vraies ressources.",
     "acces": {
-      "titre": "Le coffre est fermé à clé",
-      "texte": "Indiquez votre adresse mail pour l'ouvrir et accéder aux ressources gratuites.",
+      "titre": "Recevoir la ressource",
+      "texte": "Indiquez votre adresse mail pour recevoir « {titre} ».",
       "champ": "Votre adresse mail",
       "consentement": "J'accepte qu'Axel Brunon utilise mon adresse pour m'envoyer ces ressources et me recontacter. Désinscription possible à tout moment.",
       "confidentialite": "Politique de confidentialité",
-      "bouton": "Ouvrir le coffre",
+      "bouton": "Recevoir la ressource",
       "annuler": "Plus tard",
       "erreurEmail": "Cette adresse ne semble pas valide.",
       "erreurConsentement": "Merci de cocher la case pour continuer."
+    },
+    "envoi": {
+      "titre": "C'est envoyé !",
+      "texte": "« {titre} » arrive à l'adresse {email}. Si vous ne la voyez pas d'ici quelques minutes, regardez dans les indésirables.",
+      "bouton": "Recevoir par email",
+      "etiquette": "Envoyée par email",
+      "changer": "Ce n'est pas la bonne adresse ?"
     }
   },
   "xp": {
@@ -509,7 +506,7 @@
       },
       "ressource": {
         "points": 10,
-        "texte": "Ressource consultée"
+        "texte": "Ressource demandée"
       },
       "rdv": {
         "points": 15,
