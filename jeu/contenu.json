@@ -459,6 +459,9 @@
       "titre": "C'est envoyé !",
       "texte": "« {titre} » arrive à l'adresse {email}. Si vous ne la voyez pas d'ici quelques minutes, regardez dans les indésirables.",
       "bouton": "Recevoir par email",
+      "enCours": "Envoi…",
+      "echecTitre": "L'envoi n'a pas pu partir",
+      "echec": "Le coffre n'arrive pas à envoyer la ressource pour le moment. Réessayez dans quelques minutes.",
       "etiquette": "Envoyée par email",
       "changer": "Ce n'est pas la bonne adresse ?"
     }
